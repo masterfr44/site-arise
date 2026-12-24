@@ -53,16 +53,28 @@ if (liste) {
   liste.innerHTML = tous.slice(0, 6).map((m) => `<li>${carte(m)}</li>`).join("");
 }
 
-// Formulaire : copie la demande, en attendant de savoir où l'envoyer
+// Formulaire : la demande arrive par e-mail grâce à Web3Forms.
+// La clé remplace l'adresse e-mail, qui n'apparaît donc pas dans le code.
+const cle = "CLE_WEB3FORMS";
+
 const formulaire = document.querySelector("form");
 if (formulaire) formulaire.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const texte = [...new FormData(formulaire)].map(([nom, valeur]) => `${nom} : ${valeur}`).join("\n");
+  const envoyer = formulaire.querySelector("button");
   const message = formulaire.querySelector("[role=status]");
+  const donnees = new FormData(formulaire);
+  donnees.append("access_key", cle);
+  donnees.append("subject", `Demande pour rejoindre Arise : ${donnees.get("Pseudo Minecraft")}`);
+
+  envoyer.disabled = true;
+  message.textContent = "Envoi en cours…";
   try {
-    await navigator.clipboard.writeText(texte);
-    message.textContent = "Ta demande est copiée. Colle-la dans un message à un membre d’Arise.";
+    const reponse = await fetch("https://api.web3forms.com/submit", { method: "POST", body: donnees });
+    if (!reponse.ok) throw new Error();
+    formulaire.reset();
+    message.textContent = "Ta demande est envoyée. Un membre d’Arise te répondra sur Discord.";
   } catch {
-    message.textContent = "La copie n’a pas marché. Envoie ta demande directement à un membre d’Arise.";
+    message.textContent = "L’envoi n’a pas marché. Réessaie dans quelques minutes.";
   }
+  envoyer.disabled = false;
 });
