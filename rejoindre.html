@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rejoindre – Arise</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze+Gotisch:wght@600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="rejoindre">
+  <header></header>
+
+  <main>
+    <section class="profond demande">
+      <div>
+        <h1>Rejoindre</h1>
+        <p class="accroche">Pour Arise Acte II</p>
+        <p>Texte d’invitation à remplacer. Il explique qui peut rejoindre le groupe et comment se passe la suite.</p>
+        <div class="arche cuivre" style="--format: 300/420"></div>
+      </div>
+      <div>
+        <div class="creneaux cuivre-clair"></div>
+        <form class="cuivre-clair">
+          <h2>Ta demande</h2>
+          <label>Pseudo Minecraft
+            <input name="Pseudo Minecraft" placeholder="Ton pseudo en jeu" required>
+          </label>
+          <label>Pseudo Discord
+            <input name="Pseudo Discord" placeholder="Pour te répondre" required>
+          </label>
+          <fieldset>
+            <legend>Rôle souhaité</legend>
+            <label><input type="radio" name="Rôle" value="Bâtisseur" checked>Bâtisseur</label>
+            <label><input type="radio" name="Rôle" value="Combattant">Combattant</label>
+            <label><input type="radio" name="Rôle" value="Explorateur">Explorateur</label>
+            <label><input type="radio" name="Rôle" value="Fermier">Fermier</label>
+          </fieldset>
+          <label>Pourquoi veux-tu rejoindre Arise ?
+            <textarea name="Message" placeholder="Quelques mots sur toi et ta façon de jouer" required></textarea>
+          </label>
+          <button class="bouton sombre">Envoyer ma demande</button>
+          <p role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer></footer>
+  <script src="script.js"></script>
+</body>
+</html>
