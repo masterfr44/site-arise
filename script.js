@@ -55,7 +55,7 @@ if (liste) {
 
 // Formulaire : la demande arrive par e-mail grâce à Web3Forms.
 // La clé remplace l'adresse e-mail, qui n'apparaît donc pas dans le code.
-const cle = "CLE_WEB3FORMS";
+const cle = "d04d954e-3033-40f7-a027-f190e4a17ff5";
 
 const formulaire = document.querySelector("form");
 if (formulaire) formulaire.addEventListener("submit", async (e) => {
